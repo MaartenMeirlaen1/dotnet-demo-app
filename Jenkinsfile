@@ -97,7 +97,7 @@ stage('Deploy') {
           -e "GRANT ALL PRIVILEGES ON todo_db.* TO 'todo_usr'@'%'; FLUSH PRIVILEGES;"
 
         docker exec jenkins_server \
-          cat /var/jenkins_home/workspace/DotnetDemoPipeline/TodoApp/schema.sql \
+          cat /var/jenkins_home/jobs/DotnetDemoPipeline/workspace/TodoApp/schema.sql \
           | docker exec -i todoappdb \
           mariadb -utodo_usr -pletmeinplz todo_db
 
