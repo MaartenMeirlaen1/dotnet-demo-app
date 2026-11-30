@@ -44,13 +44,11 @@ node {
               mariadb -uroot -psekrit \
               -e "CREATE DATABASE IF NOT EXISTS todo_db; GRANT ALL PRIVILEGES ON todo_db.* TO 'todo_usr'@'%'; FLUSH PRIVILEGES;"
 
-            docker exec jenkins_server \
-              cat /var/jenkins_home/workspace/DotnetDemoPipeline/TodoApp/schema.sql \
+            docker exec jenkins_server cat /var/jenkins_home/jobs/DotnetDemoPipeline/workspace/TodoApp/schema.sql \
               | docker exec -i todoappdb-test \
               mariadb -utodo_usr -pletmeinplz todo_test_db
 
-            docker exec jenkins_server \
-              cat /var/jenkins_home/workspace/DotnetDemoPipeline/TodoApp/schema.sql \
+            docker exec jenkins_server cat /var/jenkins_home/jobs/DotnetDemoPipeline/workspace/TodoApp/schema.sql \
               | docker exec -i todoappdb-test \
               mariadb -utodo_usr -pletmeinplz todo_db
 
