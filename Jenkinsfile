@@ -101,9 +101,7 @@ stage('Deploy') {
           | docker exec -i todoappdb \
           mariadb -utodo_usr -pletmeinplz todo_db
 
-        docker build \
-          -t todoapp:latest \
-          /var/jenkins_home/workspace/DotnetDemoPipeline/TodoApp
+        docker build -t todoapp:latest /var/jenkins_home/jobs/DotnetDemoPipeline/workspace/TodoApp
 
         docker run -d \
           --name todoapp \
